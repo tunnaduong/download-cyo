@@ -7,6 +7,9 @@
       name="description"
       content="Tải ứng dụng Chuyên Biên Hòa Online - Diễn đàn học sinh Chuyên Biên Hòa"
     />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1d1b" media="(prefers-color-scheme: dark)" />
     <title>Tải ứng dụng Chuyên Biên Hòa Online</title>
 
     <!-- Inter Font -->
@@ -17,6 +20,19 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = saved === "dark" || (saved !== "light" && prefersDark);
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {}
+      })();
+    </script>
 
     <style>
       * {
@@ -26,25 +42,25 @@
       :root {
         --primary: #319527;
         --primary-hover: #3dbb31;
-        --dark-bg: #3c3c3c;
-        --dark-card: #3c3c3c;
+        --dark-bg: #141615;
+        --dark-card: #1f2220;
         --light-bg: #f8f8f8;
         --light-card: #ffffff;
         --text-dark: #111827;
         --text-light: #4b5563;
         --border-color: #e5e7eb;
-        --dark-border: #585858;
+        --dark-border: rgba(255, 255, 255, 0.08);
       }
 
       body {
         background-color: var(--light-bg);
         color: var(--text-dark);
-        transition: background-color 0.3s, color 0.3s;
+        transition: background-color 0.2s, color 0.2s;
       }
 
-      body.dark {
+      html.dark body {
         background-color: var(--dark-bg);
-        color: #e5e7eb;
+        color: #f3f4f6;
       }
 
       .nav-active {
@@ -54,11 +70,12 @@
 
       .card {
         background-color: var(--light-card);
-        transition: background-color 0.3s;
+        transition: background-color 0.2s, border-color 0.2s;
       }
 
-      body.dark .card {
+      html.dark .card {
         background-color: var(--dark-card);
+        border-color: var(--dark-border);
       }
 
       .btn-primary {
@@ -77,18 +94,8 @@
         border-color: var(--border-color);
       }
 
-      body.dark .border-custom {
+      html.dark .border-custom {
         border-color: var(--dark-border);
-      }
-
-      .footer-bg {
-        background-image: url("/images/footer.jpg");
-        background-size: cover;
-        background-position: center;
-      }
-
-      body.dark .footer-bg {
-        background-image: url("/images/footer_dark.jpg");
       }
 
       @keyframes fadeInUp {
@@ -112,10 +119,10 @@
       }
     </style>
   </head>
-  <body>
+  <body class="bg-[#f8f8f8] dark:bg-[#141615] text-gray-900 dark:text-gray-100 antialiased transition-colors duration-200">
     <!-- Navbar -->
     <nav
-      class="fixed w-full top-0 bg-white dark:bg-neutral-700 shadow-md z-50 glass-card"
+      class="fixed w-full top-0 bg-white/90 dark:bg-[#1a1d1b]/90 border-b border-gray-200/80 dark:border-white/10 shadow-sm dark:shadow-black/30 z-50 glass-card transition-colors duration-200"
     >
       <div class="flex justify-between items-center px-6 py-3.5">
         <div class="flex items-center gap-x-1">
@@ -125,7 +132,7 @@
           >
             <img src="/images/logo.png" alt="CYO's Logo" class="w-10 h-10" />
             <div
-              class="text-[14.2px] font-light text-[#319527] leading-4 hidden xl:block"
+              class="text-[14.2px] font-light text-[#319527] dark:text-[#52c947] leading-4 hidden xl:block"
             >
               <h1>Diễn đàn học sinh</h1>
               <h1 class="font-bold">Chuyên Biên Hòa</h1>
@@ -135,10 +142,46 @@
         <div class="flex items-center gap-x-3">
           <a
             href="https://chuyenbienhoa.com/"
-            class="text-sm font-medium text-[#319527] hover:text-[#3dbb31] transition-colors"
+            class="text-sm font-medium text-[#319527] dark:text-[#52c947] hover:text-[#3dbb31] dark:hover:text-[#6ee063] transition-colors"
           >
             Quay lại diễn đàn
           </a>
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Chuyển chế độ sáng/tối"
+            title="Chuyển chế độ sáng/tối"
+            class="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200/80 dark:border-white/10 transition-colors"
+          >
+            <svg
+              id="themeIconSun"
+              class="w-4 h-4 hidden dark:block"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <svg
+              id="themeIconMoon"
+              class="w-4 h-4 block dark:hidden"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              />
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
@@ -149,11 +192,11 @@
         <!-- Hero Section -->
         <div class="text-center mb-12 fade-in-up">
           <h1
-            class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4"
+            class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4"
           >
             Tải ứng dụng CBH Online
           </h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Trải nghiệm diễn đàn học sinh Chuyên Biên Hòa trên điện thoại của
             bạn. Kết nối, chia sẻ và học hỏi mọi lúc mọi nơi.
           </p>
@@ -161,7 +204,7 @@
 
         <!-- Banner Image -->
         <div class="mb-12 fade-in-up">
-          <div class="w-full shadow-lg rounded-lg overflow-hidden">
+          <div class="w-full shadow-lg dark:shadow-black/40 rounded-xl overflow-hidden border border-gray-200/60 dark:border-white/10">
             <img
               src="/images/mobile-app-download-banner.jpg"
               alt="Tải ứng dụng Chuyên Biên Hòa Online"
@@ -171,9 +214,9 @@
         </div>
 
         <!-- Download Section -->
-        <div class="card rounded-lg shadow-md p-8 mb-12 fade-in-up">
+        <div class="card rounded-xl shadow-md dark:shadow-black/30 border border-gray-200/80 dark:border-white/10 p-8 mb-12 fade-in-up">
           <h2
-            class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 text-center"
+            class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center"
           >
             Tải ứng dụng ngay
           </h2>
@@ -186,7 +229,7 @@
               href="https://apps.apple.com/vn/app/cbh-online-chuy%C3%AAn-bi%C3%AAn-h%C3%B2a/id6746458139?l=vi"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-3 min-w-[200px] justify-center"
+              class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-3 min-w-[200px] justify-center shadow-sm dark:shadow-lg dark:shadow-[#319527]/20"
             >
               <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -204,7 +247,7 @@
               href="https://play.google.com/store/apps/details?id=com.fatties.youth"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-3 min-w-[200px] justify-center"
+              class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg flex items-center gap-3 min-w-[200px] justify-center shadow-sm dark:shadow-lg dark:shadow-[#319527]/20"
             >
               <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -220,11 +263,11 @@
 
           <!-- QR Code Section -->
           <div class="mt-8 text-center">
-            <p class="text-gray-600 dark:text-gray-400 mb-4">
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
               Hoặc quét mã QR để tải ứng dụng
             </p>
             <div
-              class="inline-block p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md"
+              class="inline-block p-3.5 bg-white rounded-xl shadow-md ring-1 ring-black/5 dark:ring-white/15"
             >
               <img
                 src="/images/qrcode.png"
@@ -237,7 +280,7 @@
         </div>
 
         <!-- App Screenshots -->
-        <div class="mb-12 fade-in-up">
+        <div class="mb-12 fade-in-up rounded-xl overflow-hidden shadow-lg dark:shadow-black/40 border border-gray-200/60 dark:border-white/10">
           <img
             src="/images/screenshots.png"
             alt="App Screenshots"
@@ -247,12 +290,12 @@
 
         <!-- Features Section -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 fade-in-up">
-          <div class="card rounded-lg p-6 text-center">
+          <div class="card rounded-xl p-6 text-center shadow-sm dark:shadow-black/25 border border-gray-200/80 dark:border-white/10">
             <div
-              class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-green-100 dark:bg-[#319527]/20 dark:ring-1 dark:ring-[#52c947]/30 rounded-full flex items-center justify-center mx-auto mb-4"
             >
               <svg
-                class="w-8 h-8 text-[#319527]"
+                class="w-8 h-8 text-[#319527] dark:text-[#52c947]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -266,21 +309,21 @@
               </svg>
             </div>
             <h3
-              class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100"
+              class="text-xl font-semibold mb-2 text-gray-900 dark:text-white"
             >
               Cộng đồng
             </h3>
-            <p class="text-gray-600 dark:text-gray-400">
+            <p class="text-gray-600 dark:text-gray-300">
               Kết nối với bạn bè và cộng đồng học sinh Chuyên Biên Hòa
             </p>
           </div>
 
-          <div class="card rounded-lg p-6 text-center">
+          <div class="card rounded-xl p-6 text-center shadow-sm dark:shadow-black/25 border border-gray-200/80 dark:border-white/10">
             <div
-              class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-green-100 dark:bg-[#319527]/20 dark:ring-1 dark:ring-[#52c947]/30 rounded-full flex items-center justify-center mx-auto mb-4"
             >
               <svg
-                class="w-8 h-8 text-[#319527]"
+                class="w-8 h-8 text-[#319527] dark:text-[#52c947]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -294,21 +337,21 @@
               </svg>
             </div>
             <h3
-              class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100"
+              class="text-xl font-semibold mb-2 text-gray-900 dark:text-white"
             >
               Học tập
             </h3>
-            <p class="text-gray-600 dark:text-gray-400">
+            <p class="text-gray-600 dark:text-gray-300">
               Chia sẻ tài liệu, trao đổi kiến thức và học hỏi cùng nhau
             </p>
           </div>
 
-          <div class="card rounded-lg p-6 text-center">
+          <div class="card rounded-xl p-6 text-center shadow-sm dark:shadow-black/25 border border-gray-200/80 dark:border-white/10">
             <div
-              class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-green-100 dark:bg-[#319527]/20 dark:ring-1 dark:ring-[#52c947]/30 rounded-full flex items-center justify-center mx-auto mb-4"
             >
               <svg
-                class="w-8 h-8 text-[#319527]"
+                class="w-8 h-8 text-[#319527] dark:text-[#52c947]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -322,11 +365,11 @@
               </svg>
             </div>
             <h3
-              class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100"
+              class="text-xl font-semibold mb-2 text-gray-900 dark:text-white"
             >
               Trò chuyện
             </h3>
-            <p class="text-gray-600 dark:text-gray-400">
+            <p class="text-gray-600 dark:text-gray-300">
               Nhắn tin trực tiếp và tham gia các cuộc trò chuyện nhóm
             </p>
           </div>
@@ -336,9 +379,9 @@
 
     <!-- Footer -->
     <footer
-      class="footer text-[#6B6B6B] dark:text-white bg-white dark:bg-[#3c3c3c] relative z-30 mt-12"
+      class="footer text-[#6B6B6B] dark:text-gray-300 bg-white dark:bg-[#1a1d1b] border-t border-gray-200/80 dark:border-white/10 relative z-30 mt-12 transition-colors duration-200"
     >
-      <div class="bg-[#319527] shadow-md">
+      <div class="bg-[#319527] dark:bg-[#267a1e] shadow-md">
         <div class="container mx-auto px-4">
           <ul
             class="flex justify-start items-center py-4 text-white text-[14px] gap-6 flex-wrap"
@@ -370,14 +413,11 @@
           </ul>
         </div>
       </div>
-      <div class="container mx-auto px-4 pt-4 relative">
-        <div
-          class="w-[50%] absolute h-full mb-4 top-0 right-0 -z-10 footer-bg opacity-30"
-        ></div>
+      <div class="container mx-auto px-4 pt-6 relative">
         <div class="flex flex-wrap -mx-4">
           <div class="w-full md:w-1/4 px-4 mb-4 md:mb-0">
             <img src="/images/logo.png" alt="Logo" class="w-[100px] mb-3" />
-            <h2 class="font-bold text-gray-900 dark:text-gray-100">
+            <h2 class="font-bold text-gray-900 dark:text-white">
               Diễn đàn học sinh Chuyên Biên Hòa
             </h2>
             <p class="text-[13px] mt-5 text-gray-600 dark:text-gray-400">
@@ -387,70 +427,70 @@
             </p>
           </div>
           <div class="w-1/2 md:w-1/4 px-4 mb-4 md:mb-0">
-            <h3 class="font-bold text-[16px] text-gray-900 dark:text-gray-100">
+            <h3 class="font-bold text-[16px] text-gray-900 dark:text-white">
               Chuyên mục nổi bật
             </h3>
             <ul class="list-none mt-3 flex flex-col gap-2">
               <li>
                 <a
                   href="https://chuyenbienhoa.com/forum/hoc-tap"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Góc học tập</a
                 >
               </li>
               <li>
                 <a
                   href="https://chuyenbienhoa.com/forum/hoat-dong-ngoai-khoa/cau-lac-bo"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Câu lạc bộ</a
                 >
               </li>
               <li>
                 <a
                   href="https://chuyenbienhoa.com/forum/hoat-dong-ngoai-khoa"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Hoạt động</a
                 >
               </li>
               <li>
                 <a
                   href="https://chuyenbienhoa.com/forum/giai-tri-xa-hoi"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Giải trí</a
                 >
               </li>
             </ul>
           </div>
           <div class="w-1/2 md:w-1/4 px-4 mb-4 md:mb-0">
-            <h3 class="font-bold text-[16px] text-gray-900 dark:text-gray-100">
+            <h3 class="font-bold text-[16px] text-gray-900 dark:text-white">
               Chính sách
             </h3>
             <ul class="list-none mt-3 flex flex-col gap-2">
               <li>
                 <a
                   href="https://chuyenbienhoa.com/policy/forum-rules"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Nội quy diễn đàn</a
                 >
               </li>
               <li>
                 <a
                   href="https://chuyenbienhoa.com/policy/privacy"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Chính sách bảo mật</a
                 >
               </li>
               <li>
                 <a
                   href="https://chuyenbienhoa.com/policy/terms"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >Điều khoản sử dụng</a
                 >
               </li>
             </ul>
           </div>
           <div class="w-full md:w-1/4 px-4">
-            <h3 class="font-bold text-[16px] text-gray-900 dark:text-gray-100">
+            <h3 class="font-bold text-[16px] text-gray-900 dark:text-white">
               Liên hệ &amp; Hỗ trợ
             </h3>
             <ul class="list-none mt-3 flex flex-col gap-2">
@@ -458,13 +498,13 @@
                 Email:
                 <a
                   href="mailto:hotro@chuyenbienhoa.com"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >hotro@chuyenbienhoa.com</a
                 >
               </li>
               <li>
                 Hotline:
-                <a href="tel:+84365520031" class="hover:text-[#319527]"
+                <a href="tel:+84365520031" class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >(+84) 3655 200 31</a
                 >
               </li>
@@ -472,7 +512,7 @@
                 Fanpage:
                 <a
                   href="https://www.facebook.com/cbhyouthonline"
-                  class="hover:text-[#319527]"
+                  class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                   >@CBHYouthOnline</a
                 >
               </li>
@@ -483,7 +523,7 @@
           <div class="w-full px-4 text-center">
             <p class="text-gray-600 dark:text-gray-400">
               © 2020-<span id="currentYear"></span>
-              <a href="https://fatties.vercel.app" class="hover:text-[#319527]"
+              <a href="https://fatties.vercel.app" class="hover:text-[#319527] dark:hover:text-[#52c947] transition-colors"
                 >Công ty TNHH Giải pháp Giáo dục Fatties Software</a
               >
               - Được phát triển bởi học sinh, dành cho học sinh.
@@ -497,6 +537,36 @@
       // Set current year
       document.getElementById("currentYear").textContent =
         new Date().getFullYear();
+
+      // Theme toggle with system preference fallback
+      (function () {
+        var toggle = document.getElementById("themeToggle");
+        var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function applyTheme(isDark) {
+          document.documentElement.classList.toggle("dark", isDark);
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            var nextDark = !document.documentElement.classList.contains("dark");
+            applyTheme(nextDark);
+            try {
+              localStorage.setItem("theme", nextDark ? "dark" : "light");
+            } catch (e) {}
+          });
+        }
+
+        mediaQuery.addEventListener("change", function (event) {
+          try {
+            if (!localStorage.getItem("theme")) {
+              applyTheme(event.matches);
+            }
+          } catch (e) {
+            applyTheme(event.matches);
+          }
+        });
+      })();
     </script>
   </body>
 </html>
